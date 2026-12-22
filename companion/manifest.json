@@ -1,0 +1,24 @@
+{
+  "id": "novastar-vx1000-pro",
+  "name": "novastar-vx1000-pro",
+  "shortname": "VX1000 Pro",
+  "description": "NovaStar VX1000 Pro via the Unico HTTP API (community implementation)",
+  "version": "1.0.4",
+  "license": "MIT",
+  "repository": "https://github.com/colin-cd72/companion-module-novastar-vx-pro",
+  "bugs": "https://github.com/colin-cd72/companion-module-novastar-vx-pro/issues",
+  "maintainers": [
+    { "name": "deford", "email": "deford@gmail.com" }
+  ],
+  "runtime": {
+    "type": "node22",
+    "api": "nodejs-ipc",
+    "apiVersion": "1.11.0",
+    "entrypoint": "src/main.js"
+  },
+  "manufacturer": "Novastar",
+  "products": ["VX1000 Pro"],
+  "keywords": ["video", "led", "processor", "novastar", "unico", "pixelflow"],
+  "legacyIds": [],
+  "isPrerelease": false
+}

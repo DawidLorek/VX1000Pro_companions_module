@@ -1,0 +1,44 @@
+{
+  "name": "companion-module-novastar-vx1000-pro",
+  "version": "1.0.4",
+  "description": "Bitfocus Companion module for NovaStar VX1000 Pro via the Unico HTTP API.",
+  "main": "src/main.js",
+  "type": "module",
+  "author": "deford <deford@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/colin-cd72/companion-module-novastar-vx-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/colin-cd72/companion-module-novastar-vx-pro/issues"
+  },
+  "homepage": "https://github.com/colin-cd72/companion-module-novastar-vx-pro#readme",
+  "keywords": [
+    "companion",
+    "companion-module",
+    "novastar",
+    "vx-pro",
+    "vx400-pro",
+    "vx600-pro",
+    "vx1000-pro",
+    "vx2000-pro",
+    "unico",
+    "pixelflow",
+    "led",
+    "video-processor"
+  ],
+  "scripts": {
+    "check": "companion-module-check",
+    "build": "companion-module-build"
+  },
+  "dependencies": {
+    "@companion-module/base": "^1.11.0"
+  },
+  "engines": {
+    "node": "^18.12 || ^20.9 || ^22"
+  },
+  "devDependencies": {
+    "@companion-module/tools": "^2.7.2"
+  }
+}
