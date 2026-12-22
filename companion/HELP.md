@@ -43,7 +43,7 @@ State is tracked based on commands this module sends. If someone changes state f
 - `active_preset` — name of the last recalled preset
 - `brightness` — last-set brightness percent
 
-For **Adjust brightness**, the module reads the current brightness from the controller over TCP 5200 the first time it is used after a Companion restart. It then uses the last successfully set value. If that read fails, the action logs an error and does not change brightness. Values are clamped to 0–100%.
+For **Adjust brightness**, the module reads the current brightness from the controller over TCP 5200 when it has no value yet (for example after startup). The readback is byte-scaled, so it is rounded to the nearest 0.5%; subsequent 0.1% steps use the precise value tracked from Companion commands. If the initial read fails, the action logs an error and does not change brightness. Values are clamped to 0–100%.
 
 ## Built-in preset templates (drag-and-drop)
 

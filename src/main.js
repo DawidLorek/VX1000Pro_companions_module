@@ -295,11 +295,14 @@ class NovastarVxProInstance extends InstanceBase {
 					}
 					const direction = action.options.direction === 'down' ? -1 : 1
 					try {
+						// Read the byte-scaled live value only when no precise Companion value is known.
+						// The controller readback has ~0.4% steps; repeated reads would lose each 0.1% adjustment.
 						const unknown = guids.filter((guid) => !this.brightnessByScreen.has(guid))
 						if (unknown.length) {
-							const liveBrightness = await this.api.readCurrentBrightness()
-							for (const guid of unknown) this.brightnessByScreen.set(guid, liveBrightness)
-							this.log('debug', `Read current brightness ${liveBrightness.toFixed(2)}% from the controller`)
+							const readback = await this.api.readCurrentBrightness()
+							const initial = Math.round(readback * 2) / 2
+							for (const guid of unknown) this.brightnessByScreen.set(guid, initial)
+							this.log('debug', `Initialized brightness from controller readback at ${initial.toFixed(1)}%`)
 						}
 						for (const guid of guids) {
 							const current = this.brightnessByScreen.get(guid)

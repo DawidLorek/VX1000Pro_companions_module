@@ -87,7 +87,7 @@ Key endpoints in use:
 ## Limitations
 
 - **State polling not implemented.** FTB / Freeze / active-preset feedbacks reflect the last command *this module sent*. If you change state from the Unico UI or a physical console, the module doesn't notice. Adding either WebSocket subscription or periodic REST polling would fix this.
-- **Brightness adjustment reads the current brightness over TCP 5200 on first use after a Companion restart**, then tracks the last successfully set value. If the read fails, the action does not change brightness. Values are clamped to 0–100%.
+- **Brightness adjustment reads current brightness over TCP 5200 when it has no tracked value** (for example after startup). Since readback is byte-scaled, the initial value is rounded to the nearest 0.5%; subsequent 0.1% steps use the exact Companion-tracked value. If the initial read fails, the action does not change brightness. Values are clamped to 0–100%.
 - **Cut / Take, Source select, Layer on-off**: none of these mapped to a single endpoint on the VX400 Pro I tested. They're done through preset recall or the layer editor (multi-step) — recall a preset instead.
 - **Multi-controller setups** (multiple VX Pro units on one network): not tested. The `sn` field per action would need to reflect the intended device.
 

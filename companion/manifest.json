@@ -3,7 +3,7 @@
   "name": "novastar-vx1000-pro",
   "shortname": "VX1000 Pro",
   "description": "NovaStar VX1000 Pro via the Unico HTTP API (community implementation)",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "license": "MIT",
   "repository": "https://github.com/colin-cd72/companion-module-novastar-vx-pro",
   "bugs": "https://github.com/colin-cd72/companion-module-novastar-vx-pro/issues",

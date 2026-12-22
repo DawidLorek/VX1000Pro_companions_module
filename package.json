@@ -1,6 +1,6 @@
 {
   "name": "companion-module-novastar-vx1000-pro",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "description": "Bitfocus Companion module for NovaStar VX1000 Pro via the Unico HTTP API.",
   "main": "src/main.js",
   "type": "module",
